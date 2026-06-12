@@ -1,0 +1,312 @@
+/* ===========================================================
+   Project Sensemaker — shared stylesheet
+   Visual language inspired by anthropic.com:
+   warm cream background, large serif headings,
+   generous whitespace, simple top navigation.
+   =========================================================== */
+
+:root {
+  --bg: #F0EEE6;
+  --bg-alt: #E8E6DC;
+  --ink: #1F1E1D;
+  --ink-soft: #5A5750;
+  --accent: #C96442;
+  --line: #D9D6CB;
+  --max-width: 880px;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* -------------------- Header / Nav -------------------- */
+
+header {
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 10;
+}
+
+.nav-wrap {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 24px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.brand {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+
+.brand:hover {
+  text-decoration: none;
+  color: var(--accent);
+}
+
+nav.links {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+nav.links a {
+  color: var(--ink-soft);
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+nav.links a:hover,
+nav.links a.active {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom-color: var(--accent);
+}
+
+/* -------------------- Layout -------------------- */
+
+main {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 64px 24px 96px;
+}
+
+.hero {
+  padding: 32px 0 56px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 56px;
+}
+
+.eyebrow {
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+h1 {
+  font-family: var(--font-serif);
+  font-size: 48px;
+  line-height: 1.15;
+  margin: 0 0 24px;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-family: var(--font-serif);
+  font-size: 30px;
+  line-height: 1.25;
+  margin: 56px 0 20px;
+}
+
+h3 {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  margin: 36px 0 12px;
+}
+
+.lede {
+  font-size: 22px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  font-family: var(--font-serif);
+  max-width: 700px;
+}
+
+p {
+  margin: 0 0 18px;
+}
+
+ul, ol {
+  padding-left: 26px;
+}
+
+li {
+  margin-bottom: 10px;
+}
+
+/* -------------------- Cards / Principles -------------------- */
+
+.principle {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 28px 28px 8px;
+  margin-bottom: 20px;
+  background: var(--bg-alt);
+}
+
+.principle h3 {
+  margin-top: 0;
+  font-size: 20px;
+}
+
+.principle .num {
+  display: inline-block;
+  font-family: var(--font-serif);
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  letter-spacing: 0.06em;
+}
+
+.belief-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.belief-list li {
+  padding-left: 32px;
+  position: relative;
+}
+
+.belief-list li::before {
+  content: "✅";
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+/* -------------------- Table (Better Questions) -------------------- */
+
+.q-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0 48px;
+  font-size: 16px;
+}
+
+.q-table th,
+.q-table td {
+  border-bottom: 1px solid var(--line);
+  padding: 14px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.q-table th {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  border-bottom: 2px solid var(--ink);
+}
+
+.q-table td:first-child {
+  font-weight: 600;
+  width: 60%;
+}
+
+.q-table td:last-child {
+  color: var(--ink-soft);
+}
+
+.q-table tr:hover td {
+  background: var(--bg-alt);
+}
+
+/* -------------------- Cards grid (homepage) -------------------- */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px;
+  background: var(--bg-alt);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  display: block;
+}
+
+.card:hover {
+  text-decoration: none;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+.card h3 {
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+
+.card p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+
+/* -------------------- Footer -------------------- */
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 32px 24px;
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+/* -------------------- Placeholder pages -------------------- */
+
+.placeholder {
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  padding: 48px;
+  text-align: center;
+  color: var(--ink-soft);
+  font-family: var(--font-serif);
+  font-size: 20px;
+}
+
+/* -------------------- Responsive -------------------- */
+
+@media (max-width: 640px) {
+  h1 { font-size: 36px; }
+  .lede { font-size: 19px; }
+  main { padding: 40px 20px 64px; }
+  .q-table { font-size: 14px; }
+}
